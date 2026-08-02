@@ -17,7 +17,7 @@
   });
 
   // Hero typed
-  if ($('.typed').length) {
+  if ($('.typed').length && typeof Typed !== 'undefined') {
     var typed_strings = $(".typed").data('typed-items');
     typed_strings = typed_strings.split(',')
     new Typed('.typed', {
@@ -47,10 +47,6 @@
           $(this).closest('li').addClass('active');
         }
 
-        if ($('body').hasClass('mobile-nav-active')) {
-          $('body').removeClass('mobile-nav-active');
-          $('.mobile-nav-toggle i').toggleClass('icofont-navigation-menu icofont-close');
-        }
         return false;
       }
     }
@@ -69,26 +65,12 @@
     }
   });
 
-  $(document).on('click', '.mobile-nav-toggle', function(e) {
-    $('body').toggleClass('mobile-nav-active');
-    $('.mobile-nav-toggle i').toggleClass('icofont-navigation-menu icofont-close');
-  });
-
-  $(document).click(function(e) {
-    var container = $(".mobile-nav-toggle");
-    if (!container.is(e.target) && container.has(e.target).length === 0) {
-      if ($('body').hasClass('mobile-nav-active')) {
-        $('body').removeClass('mobile-nav-active');
-        $('.mobile-nav-toggle i').toggleClass('icofont-navigation-menu icofont-close');
-      }
-    }
-  });
-
   // Navigation active state on scroll
   var nav_sections = $('section');
   var main_nav = $('.nav-menu, #mobile-nav');
 
   $(window).on('scroll', function() {
+    if (!$('.nav-menu a[href^="#"]').length) return;
     var cur_pos = $(this).scrollTop() + 300;
 
     nav_sections.each(function() {
@@ -123,14 +105,57 @@
     return false;
   });
 
+  // Gallery image lightbox
+  if ($('.photo-grid img').length) {
+    var lightbox = $('<div class="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Expanded gallery image"><div class="gallery-lightbox-dialog"><button class="gallery-lightbox-close" type="button" aria-label="Close image">&times;</button><img src="" alt=""></div></div>');
+    var lightboxImage = lightbox.find('img');
+    var lastFocusedImage = null;
+
+    $('body').append(lightbox);
+    $('.photo-grid img').attr({ tabindex: '0', role: 'button' });
+
+    function openLightbox(image) {
+      lastFocusedImage = image;
+      lightboxImage.attr({ src: $(image).attr('src'), alt: $(image).attr('alt') || 'Expanded gallery image' });
+      $('body').addClass('lightbox-open');
+      lightbox.addClass('is-open');
+      lightbox.find('.gallery-lightbox-close').focus();
+    }
+
+    function closeLightbox() {
+      lightbox.removeClass('is-open');
+      $('body').removeClass('lightbox-open');
+      window.setTimeout(function() {
+        lightboxImage.attr('src', '');
+        if (lastFocusedImage) $(lastFocusedImage).focus();
+      }, 250);
+    }
+
+    $('.photo-grid').on('click', 'img', function() { openLightbox(this); });
+    $('.photo-grid').on('keydown', 'img', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(this);
+      }
+    });
+    lightbox.on('click', function(e) {
+      if (e.target === this || $(e.target).closest('.gallery-lightbox-close').length) closeLightbox();
+    });
+    $(document).on('keydown', function(e) {
+      if (e.key === 'Escape' && lightbox.hasClass('is-open')) closeLightbox();
+    });
+  }
+
   // jQuery counterUp
-  $('[data-toggle="counter-up"]').counterUp({
-    delay: 10,
-    time: 1000
-  });
+  if ($.fn.counterUp) {
+    $('[data-toggle="counter-up"]').counterUp({
+      delay: 10,
+      time: 1000
+    });
+  }
 
   // Skills section
-  $('.skills-content').waypoint(function() {
+  if ($.fn.waypoint) $('.skills-content').waypoint(function() {
     $('.progress .progress-bar').each(function() {
       $(this).css("width", $(this).attr("aria-valuenow") + '%');
     });
@@ -140,6 +165,7 @@
 
   // Init AOS
   function aos_init() {
+    if (typeof AOS === 'undefined') return;
     AOS.init({
       duration: 1000,
       once: true
@@ -148,14 +174,18 @@
 
   // Porfolio isotope and filter
   $(window).on('load', function() {
-    var portfolioIsotope = $('.portfolio-container').isotope({
-      itemSelector: '.portfolio-item'
-    });
+    var portfolioIsotope = null;
+    if ($.fn.isotope && $('.portfolio-container').length) {
+      portfolioIsotope = $('.portfolio-container').isotope({
+        itemSelector: '.portfolio-item'
+      });
+    }
 
     $('#portfolio-flters li').on('click', function() {
       $("#portfolio-flters li").removeClass('filter-active');
       $(this).addClass('filter-active');
 
+      if (!portfolioIsotope) return;
       portfolioIsotope.isotope({
         filter: $(this).data('filter')
       });
@@ -163,9 +193,11 @@
     });
 
     // Initiate venobox (lightbox feature used in portofilo)
-    $('.venobox').venobox({
-      'share': false
-    });
+    if ($.fn.venobox) {
+      $('.venobox').venobox({
+        'share': false
+      });
+    }
 
     // Initiate aos_init() function
     aos_init();
@@ -173,7 +205,7 @@
   });
 
   // Testimonials carousel (uses the Owl Carousel library)
-  $(".testimonials-carousel").owlCarousel({
+  if ($.fn.owlCarousel) $(".testimonials-carousel").owlCarousel({
     autoplay: true,
     dots: true,
     loop: true,
@@ -181,7 +213,7 @@
   });
 
   // Portfolio details carousel
-  $(".portfolio-details-carousel").owlCarousel({
+  if ($.fn.owlCarousel) $(".portfolio-details-carousel").owlCarousel({
     autoplay: true,
     dots: true,
     loop: true,
