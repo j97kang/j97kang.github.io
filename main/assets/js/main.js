@@ -172,6 +172,12 @@
     });
   }
 
+  // Initialize on DOM ready as well as on window load. This prevents cached
+  // page restores from leaving AOS content hidden before the load hook runs.
+  $(function() {
+    aos_init();
+  });
+
   // Porfolio isotope and filter
   $(window).on('load', function() {
     var portfolioIsotope = null;
