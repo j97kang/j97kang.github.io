@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="An interactive map of Jaeyoung Kang's research background, methods, and experience.">
+  <meta name="description" content="Jaeyoung Kang studies brain resilience in aging and Alzheimer’s disease through multimodal imaging, proteomics, genomics, and virtual cell modeling.">
   <title>Research | Jaeyoung Kang</title>
   <link href="main/assets/img/g7.png" rel="icon">
   <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700|Raleway:400,600,700|Poppins:400,500,600" rel="stylesheet">
@@ -12,12 +12,71 @@
   <link href="main/assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
   <link href="main/assets/vendor/aos/aos.css" rel="stylesheet">
   <link href="main/assets/css/style.css?v=20260802-1" rel="stylesheet">
+  <style>
+    /* Research uses the same hero, entry layout, and footer as Experience. */
+    .research .page-hero { margin-left: 0; }
+    .research .page-hero .eyebrow { color: #7dd3fc; }
+    .research .page-hero h1 { margin-bottom: 14px; }
+    .research .page-hero .hero-intro { margin-bottom: 11px; line-height: 1.6; max-width: 705px; }
+    .research .page-hero .research-overview { margin: 0; color: #bed8e9; max-width: 720px; line-height: 1.65; font-size: 17px; }
+    .research .experience-list { max-width: 1000px; }
+    .research .story { min-width: 0; }
+    .research .story h2 { text-wrap: balance; }
+    .research .entry-date, .research .story p, .research .page-hero p { text-wrap: pretty; }
+    #toggle-map { scroll-margin-top: 72px; }
+    .research + .site-footer + .back-to-top { display: none; position: fixed; bottom: 18px; right: 16px; z-index: 102; width: 40px; height: 40px; line-height: 42px; text-align: center; font-size: 22px; border-radius: 50%; color: #fff; background: #047eb7; }
+    .research + .site-footer + .back-to-top:hover { background: #115979; }
+    .research .page-section { padding: 18px 0 32px; }
+    .research .entry-card { align-items: center; padding: 44px 0; grid-template-columns: 27% 1fr; }
+    .research .entry-logo { padding: 10px 4px; background: #f3f8fb; }
+    .research .entry-logo svg { display: block; width: 100%; max-width: 272px; }
+    .research .entry-date { color: #007aae; margin-bottom: 9px; letter-spacing: .11em; }
+    .research h2 { line-height: 1.28; margin-bottom: 12px; }
+    .research .story > p:not(.entry-date), .research .model-story { color: #354352; font-size: 16px; line-height: 1.7; }
+    .research .story > p:not(.entry-date) { margin-bottom: 10px; }
+    .research .story > p:last-child { margin-bottom: 0; }
+    .research summary { display: flex; align-items: center; width: fit-content; gap: 7px; cursor: pointer; list-style: none; color: #0077a9; font-weight: 700; }
+    .research summary::-webkit-details-marker { display: none; }
+    .research summary:hover, .research .text-link:hover { color: #08486b; }
+    .research summary i { font-size: 21px; }
+    .research details[open] > summary .bx-chevron-down { transform: rotate(180deg); }
+    .research .model-story { font-size: 15px; padding-left: 17px; margin: 14px 0 0; border-left: 2px solid #08adfa; }
+    .research .model-story p { margin-bottom: 10px; }
+    .research .model-story p:last-child { margin-bottom: 0; }
+    .research .model-story a { color: #12618a; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .research .more { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 28px 0 12px; }
+    .research .more .text-link { margin: 0; color: #0077a9; }
+    .research .more button { display: inline-flex; align-items: center; gap: 8px; color: #0077a9; padding: 6px 0; background: none; border: 0; font-weight: 700; }
+    .research .more button:hover { color: #08486b; }
+    .research .more button i { font-size: 19px; }
+    .research .more button[aria-expanded="true"] .bx-chevron-down { transform: rotate(180deg); }
+    .research .research-map-intro { padding-top: 38px; }
+    .research .research-map-intro h2 { font-size: 32px; color: white; font-weight: 700; }
+    .research :focus-visible { outline: 3px solid #08adfa; outline-offset: 3px; }
+    @media (min-width: 768px) and (max-width: 1100px) {
+      .research .container { padding-left: 34px; padding-right: 34px; }
+      .research .entry-card { gap: 30px; }
+    }
+    @media (max-width: 767px) {
+      .research .container { padding-left: 23px; padding-right: 23px; }
+      .research .page-hero { padding: 58px 0 54px; }
+      .research .page-hero .hero-intro { font-size: 17px; }
+      .research .page-hero .research-overview { font-size: 16px; }
+      .research .page-hero .eyebrow { font-size: 11px; }
+      .research .page-section { padding-top: 2px; }
+      .research .entry-card { grid-template-columns: 1fr; gap: 22px; padding: 32px 0; }
+      .research .entry-logo { padding: 0; min-height: 0; }
+      .research .entry-logo svg { max-width: 214px; }
+      .research .more { align-items: start; flex-direction: column; }
+    }
+    @media (min-width: 992px) and (max-width: 992px) { #header { left: 0; width: auto; border: none; } }
+  </style>
 </head>
 <body>
   <header id="header" class="d-flex flex-column justify-content-center">
     <nav class="nav-menu"><ul>
       <li><a href="index.html"><i class="bx bx-user"></i><span>About</span></a></li>
-      <li class="active"><a href="research.html"><i class="bx bx-network-chart"></i><span>Research</span></a></li>
+      <li class="active"><a href="research.html" aria-current="page"><i class="bx bx-network-chart"></i><span>Research</span></a></li>
       <li><a href="publications.html"><i class="bx bx-file"></i><span>Publications</span></a></li>
       <li><a href="experience.html"><i class="bx bx-briefcase"></i><span>Experience</span></a></li>
       <li><a href="background.html"><i class="bx bx-book-open"></i><span>Education</span></a></li>
@@ -27,41 +86,212 @@
     </ul></nav>
   </header>
 
-  <main id="main" class="research-map-main">
-    <section class="research-map-intro">
-      <div>
-        <p class="eyebrow">Interactive knowledge graph</p>
-        <h1>Research Background</h1>
-        <p>Explore how my education, research experience, methods, and scientific interests connect.</p>
+  <main id="main" class="research">
+    <section class="page-hero" aria-labelledby="research-title">
+      <div class="container">
+        <p class="eyebrow">Research · Aging and Alzheimer’s disease</p>
+        <h1 id="research-title">Brain Resilience</h1>
+        <p class="hero-intro">Why does memory remain stable in one person and decline in another, even when both have similar levels of Alzheimer’s pathology?</p>
+        <p class="research-overview">I combine brain imaging, proteomics, and genomics to study what helps preserve cognition as we age.</p>
       </div>
-      <div class="map-hint"><i class="bx bx-mouse"></i><span>Drag nodes · Pan the canvas · Scroll to zoom</span></div>
     </section>
-    <section class="research-map-stage" aria-label="Interactive research background map">
-      <canvas id="research-map-canvas" tabindex="0" aria-label="Interactive graph connecting Jaeyoung Kang's research topics and experiences"></canvas>
-      <div class="map-controls" aria-label="Map controls">
-        <button type="button" data-map-action="zoom-in" aria-label="Zoom in"><i class="bx bx-plus"></i></button>
-        <button type="button" data-map-action="zoom-out" aria-label="Zoom out"><i class="bx bx-minus"></i></button>
-        <button type="button" data-map-action="reset" aria-label="Reset map"><i class="bx bx-reset"></i></button>
+
+    <section class="page-section" aria-label="Research areas">
+      <div class="container experience-list">
+        <article class="entry-card">
+          <div class="entry-logo">
+            <svg viewBox="0 0 260 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="cortex" x1=".1" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c5e5f7"/></linearGradient>
+                <linearGradient id="tract" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#1495be"/><stop offset=".55" stop-color="#08adfa"/><stop offset="1" stop-color="#325b92"/></linearGradient>
+              </defs>
+              <g fill="url(#cortex)" stroke="#3d6581" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M134 128Q145 147 147 163L159 163Q158 153 155 143Q165 140 171 130Z"/>
+                <path d="M154 122C152 145 189 155 200 140Q211 141 214 132Q220 125 212 111Z"/>
+                <path d="M51 114C37 116 25 106 28 91Q23 84 31 73Q31 62 43 56Q47 43 64 42Q72 31 88 33Q97 24 112 28Q127 20 143 27Q158 22 170 34Q186 32 193 45Q209 47 214 62Q227 68 226 82Q240 103 225 116Q217 124 202 121Q196 127 182 125Q172 129 159 125Q146 132 134 130Q122 141 108 138Q94 145 82 136Q72 131 74 118Q67 112 61 113Z"/>
+                <g fill="none" stroke="#6d9ab2" stroke-width="1.6">
+                  <path d="M43 56Q48 55 57 60T77 59Q85 54 81 46M64 42Q73 44 74 49M31 73Q42 69 43 81Q42 88 35 91M29 98Q47 102 50 86T68 70M52 114Q46 103 64 96Q85 92 79 77M66 95Q60 82 69 80M88 33Q97 36 94 51Q90 62 96 68T91 84M112 28Q116 37 108 49Q105 54 110 62M143 27Q126 32 129 46Q135 60 120 68L115 82M129 46L121 43M170 34Q152 31 150 46Q149 56 139 62T138 78M171 45Q156 49 159 63Q165 78 147 85M193 45Q184 44 180 56Q173 67 167 67M214 62Q200 58 191 68T177 85M226 82Q213 71 198 85M226 104Q217 99 207 103T187 98M219 114Q208 117 200 111T179 110Q165 116 150 112M74 119Q79 103 96 99Q111 96 114 90T135 89Q143 92 156 91Q171 86 182 95M84 126Q89 113 106 111Q119 110 130 102Q138 98 154 102M95 138Q91 124 108 123Q120 124 132 116M135 130Q139 119 151 122"/>
+                  <path d="M159 130Q180 138 211 126M164 136Q190 143 208 133M173 142Q188 146 200 139"/>
+                </g>
+              </g>
+              <g fill="none" stroke="url(#tract)" stroke-linecap="round">
+                <path stroke-width="2.8" d="M52 90Q108 8 188 68Q213 88 207 102M52 90Q84 48 136 79Q170 108 207 102M100 116Q124 34 188 68"/>
+                <path stroke-width="1.6" d="M78 57Q107 95 100 116Q151 81 188 68M78 57Q97 75 136 79Q175 76 180 113M136 79Q105 99 52 90"/>
+              </g>
+              <g fill="#107fac" stroke="#f8fdff" stroke-width="2.3">
+                <circle cx="52" cy="90" r="5.5"/><circle cx="78" cy="57" r="5"/><circle cx="136" cy="79" r="6.5" fill="#08adfa"/>
+                <circle cx="188" cy="68" r="6"/><circle cx="207" cy="102" r="5"/><circle cx="100" cy="116" r="5.5"/><circle cx="180" cy="113" r="4.5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="story">
+            <p class="entry-date">Multimodal neuroimaging</p>
+            <h2>Which brain networks help preserve memory?</h2>
+            <p>I use structural MRI, functional MRI (fMRI), and diffusion tensor imaging (DTI) to map how brain regions are connected and work together. With PET scans, I can ask which network features are linked to better memory in people with similar levels of pathology.</p>
+            <p>I also compare imaging in humans and mouse models to study how these networks change as disease progresses.</p>
+          </div>
+        </article>
+
+        <article class="entry-card">
+          <div class="entry-logo">
+            <svg viewBox="0 0 260 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="fluid" x1=".2" x2=".4" y2="1"><stop stop-color="#d1f2fd"/><stop offset="1" stop-color="#67c4ed"/></linearGradient>
+                <linearGradient id="plasma" x1=".2" x2=".6" y2="1"><stop stop-color="#fff0cc"/><stop offset="1" stop-color="#e9b659"/></linearGradient>
+                <linearGradient id="prot" x1=".2" y1=".05" x2=".9" y2="1"><stop stop-color="#63ceea"/><stop offset=".5" stop-color="#078bc9"/><stop offset="1" stop-color="#224f78"/></linearGradient>
+                <clipPath id="magnify"><circle cx="171" cy="93" r="53"/></clipPath>
+              </defs>
+              <g fill="white" stroke="#456c88" stroke-width="2">
+                <path d="M35 56H61V140C61 157 35 157 35 140Z"/><path d="M77 56H103V140C103 157 77 157 77 140Z"/>
+                <rect x="32" y="40" width="32" height="18" rx="4" fill="#cbebf7"/><rect x="74" y="40" width="32" height="18" rx="4" fill="#d0dfee"/>
+              </g>
+              <path fill="url(#fluid)" d="M38 92Q48 96 58 92V140C58 153 38 153 38 140Z"/>
+              <path fill="url(#plasma)" d="M80 83Q90 87 100 83V140C100 153 80 153 80 140Z"/>
+              <g stroke="#517995" fill="none" stroke-width="1.4">
+                <path d="M37 45V54M42 45V54M47 45V54M52 45V54M57 45V54M79 45V54M84 45V54M89 45V54M94 45V54M99 45V54"/>
+                <path d="M35 71H44M35 83H41M35 95H44M35 107H41M35 119H44M77 71H86M77 83H83M77 95H86M77 107H83M77 119H86"/>
+                <path d="M51 110L152 34M93 115L154 152" stroke-dasharray="3 4" stroke="#86aabd"/>
+              </g>
+              <g stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M54 103V136M96 96V136"/></g>
+              <circle cx="171" cy="93" r="57" fill="#fff" stroke="#7da4ba" stroke-width="1.7"/>
+              <g clip-path="url(#magnify)" fill="none" stroke-linecap="round">
+                <circle cx="171" cy="93" r="53" fill="#edf7fc"/>
+                <path stroke="#1f6284" stroke-width="2.8" d="M139 99C121 91 128 68 147 70S160 45 182 52S190 78 210 76S221 101 210 108C185 130 206 135 175 136S151 110 147 104"/>
+                <path stroke="#26587c" stroke-width="6" d="M132 94C142 109 166 80 157 76S136 98 151 104S183 88 190 90S195 116 182 124M162 62C179 83 189 69 191 81S166 92 173 107"/>
+                <path stroke="white" stroke-width="11" d="M134 91C146 75 165 87 165 101S193 124 204 110M152 114C146 95 174 90 176 73Q180 56 192 67"/>
+                <path stroke="url(#prot)" stroke-width="8" d="M134 91C146 75 165 87 165 101S193 124 204 110M152 114C146 95 174 90 176 73Q180 56 192 67"/>
+                <path stroke="#218caa" stroke-width="2.5" d="M142 68C161 74 162 55 169 54M140 106Q151 140 176 126M193 65Q207 63 213 86T193 97Q178 91 180 78"/>
+                <path stroke="#82ced7" stroke-width="6" d="M143 118Q155 124 163 116T188 100Q199 103 203 91"/>
+              </g>
+            </svg>
+          </div>
+          <div class="story">
+            <p class="entry-date">CSF and plasma proteomics</p>
+            <h2>Which proteins track resilience?</h2>
+            <p>I study proteins in cerebrospinal fluid (CSF) involved in signaling at synapses, the connections between neurons. I ask whether patterns in these proteins help explain why some people perform better on memory tests than their brain scans alone would predict.</p>
+            <p>I then look for the same patterns in blood plasma, where they may be easier to measure over time.</p>
+          </div>
+        </article>
+
+        <article class="entry-card">
+          <div class="entry-logo">
+            <svg viewBox="0 0 260 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="soma" cx=".4" cy=".4" r=".6"><stop stop-color="#ecfbff"/><stop offset="1" stop-color="#55b7e7"/></radialGradient>
+                <radialGradient id="glia" cx=".4" cy=".4" r=".65"><stop stop-color="#edfdfa"/><stop offset="1" stop-color="#47b4b2"/></radialGradient>
+                <g id="branch" fill="none" stroke="#267f8b" stroke-linecap="round" stroke-linejoin="round">
+                  <path stroke-width="3.8" d="M0 0Q1 -14 9 -21T14 -38"/>
+                  <path stroke-width="2" d="M13 -30L26 -36L30 -47M25 -36L35 -34L40 -38M14 -37L7 -47L10 -55M7 -47L-1 -51M4 -15Q-7 -24 -6 -35L-12 -41M-6 -35L-3 -43"/>
+                </g>
+              </defs>
+              <g stroke="#206694" fill="none" stroke-linejoin="round" stroke-linecap="round">
+                <path stroke-width="4" d="M67 98Q57 72 45 61T39 34M60 90Q46 87 26 94M64 106Q56 110 50 129L31 142M68 114Q71 139 59 153M74 100Q96 82 94 68L105 52M70 110Q84 117 95 137L113 145"/>
+                <path stroke-width="2" d="M42 56L26 49L21 36M32 52L22 62M37 46L51 33L50 24M58 76L63 50L76 38M63 50L57 40M44 90L31 75L21 74M33 91L24 107M55 115L31 117L20 110M42 117L31 126M46 132L39 155M68 133L77 147L76 164M60 152L48 159M60 152L58 167M93 74L81 55L84 38M96 65L111 64L122 49M105 52L102 35M89 126L100 121L110 124M93 135L92 154L105 163"/>
+                <path stroke-width="4.5" d="M76 102Q90 98 104 101T129 94"/>
+                <path stroke-width="2.6" d="M106 101Q120 101 124 112M113 101Q123 85 118 81"/>
+                <path fill="url(#soma)" stroke-width="1.8" d="M56 75Q68 92 83 84Q75 95 96 101Q78 103 83 121Q69 107 57 119Q63 104 44 103Q59 99 56 75Z"/>
+                <circle cx="69" cy="100" r="6.5" fill="#207bab"/><g fill="#08adfa" stroke-width="1.5"><circle cx="129" cy="94" r="4"/><circle cx="124" cy="112" r="3.5"/><circle cx="118" cy="81" r="3.5"/></g>
+              </g>
+              <g transform="translate(188 94)">
+                <use href="#branch" transform="rotate(-74) scale(.72)"/><use href="#branch" transform="rotate(-30) scale(1.04)"/>
+                <use href="#branch" transform="rotate(19) scale(.97)"/><use href="#branch" transform="rotate(72) scale(.88)"/>
+                <use href="#branch" transform="rotate(122) scale(.99)"/><use href="#branch" transform="rotate(167) scale(1.12)"/>
+                <use href="#branch" transform="rotate(216) scale(.93)"/><use href="#branch" transform="rotate(258) scale(.68)"/>
+                <path fill="url(#glia)" stroke="#237880" stroke-width="1.8" d="M-8 -21Q-4 -10 12 -18Q8 -4 21 -4Q7 4 17 14Q1 7 -2 23Q-6 8 -19 14Q-9 3 -21 -9Q-6 -6 -8 -21Z"/>
+                <ellipse cx="0" cy="0" rx="6.3" ry="7.5" fill="#237880" transform="rotate(30)"/>
+              </g>
+              <g fill="#edab43"><circle cx="131" cy="79" r="2.5"/><circle cx="144" cy="87" r="2.6"/><circle cx="139" cy="97" r="2.5"/><circle cx="135" cy="107" r="2.7"/><circle cx="148" cy="103" r="2.4"/><circle cx="143" cy="115" r="2.1"/></g>
+            </svg>
+          </div>
+          <div class="story">
+            <p class="entry-date">Genomics and virtual cell modeling</p>
+            <h2>How do genes shape signaling between brain cells?</h2>
+            <p>I use whole-genome sequencing (WGS) data to look for variants associated with resilience. I’m particularly interested in how these variants might influence communication between neurons and microglia, the brain’s resident immune cells.</p>
+            <p>I’m using AI to model how these cells respond to each other. Could a change in the signals neurons send to microglia help preserve synapses as the brain ages?</p>
+            <details>
+              <summary>AI modeling of cell–cell communication <i class="bx bx-chevron-down" aria-hidden="true"></i></summary>
+              <div class="model-story">
+                <p>My goal is to trace a signal from one cell to another. Starting with a genetic variant linked to preserved memory, I plan to use <a href="https://deepmind.google/science/alphagenome/">AlphaGenome</a> to predict how it might change the expression of a gene in a neuron. If that gene encodes a signaling protein, I can use <a href="https://deepmind.google/science/alphafold/">AlphaFold</a> to model how the protein might bind to a receptor on a microglial cell.</p>
+                <p>What happens inside the receiving cell? I plan to explore whether <a href="https://deepmind.google/models/gemma/cellgemma/">CellGemma</a> can predict which genes respond to the signal. These virtual cell experiments will help me identify which signaling pathways to investigate in my studies of brain resilience.</p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <div class="more">
+          <a class="text-link" href="publications.html">View publications <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></a>
+          <button type="button" id="toggle-map" aria-expanded="false" aria-controls="background-map">
+            <i class="bx bx-network-chart" aria-hidden="true"></i> Explore my research background
+            <i class="bx bx-chevron-down" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
-      <div class="map-legend" aria-label="Map legend">
-        <span><i class="legend-dot focus"></i>Core</span>
-        <span><i class="legend-dot research"></i>Research</span>
-        <span><i class="legend-dot method"></i>Methods</span>
-        <span><i class="legend-dot experience"></i>Experience</span>
-        <span><i class="legend-dot foundation"></i>Foundation</span>
-        <span><i class="legend-dot output"></i>Outputs</span>
-      </div>
-      <aside class="map-detail" id="map-detail" aria-live="polite">
-        <button class="map-detail-close" type="button" aria-label="Close details"><i class="bx bx-x"></i></button>
-        <p class="map-detail-type">Start here</p>
-        <h2>Jaeyoung Kang</h2>
-        <p>Select a node to learn how it connects to my research background.</p>
-      </aside>
     </section>
+
+    <div class="research-map-main" id="background-map" hidden>
+      <section class="research-map-intro">
+        <div>
+          <p class="eyebrow">Interactive knowledge graph</p>
+          <h2>Research Background</h2>
+          <p>Explore how my education, research experience, methods, and scientific interests connect.</p>
+        </div>
+        <div class="map-hint"><i class="bx bx-mouse"></i><span>Drag nodes · Pan the canvas · Scroll to zoom</span></div>
+      </section>
+      <section class="research-map-stage" aria-label="Interactive research background map">
+        <canvas id="research-map-canvas" tabindex="0" aria-label="Interactive graph connecting Jaeyoung Kang's research topics and experiences"></canvas>
+        <div class="map-controls" aria-label="Map controls">
+          <button type="button" data-map-action="zoom-in" aria-label="Zoom in"><i class="bx bx-plus"></i></button>
+          <button type="button" data-map-action="zoom-out" aria-label="Zoom out"><i class="bx bx-minus"></i></button>
+          <button type="button" data-map-action="reset" aria-label="Reset map"><i class="bx bx-reset"></i></button>
+        </div>
+        <div class="map-legend" aria-label="Map legend">
+          <span><i class="legend-dot focus"></i>Core</span>
+          <span><i class="legend-dot research"></i>Research</span>
+          <span><i class="legend-dot method"></i>Methods</span>
+          <span><i class="legend-dot experience"></i>Experience</span>
+          <span><i class="legend-dot foundation"></i>Foundation</span>
+          <span><i class="legend-dot output"></i>Outputs</span>
+        </div>
+        <aside class="map-detail" id="map-detail" aria-live="polite">
+          <button class="map-detail-close" type="button" aria-label="Close details"><i class="bx bx-x"></i></button>
+          <p class="map-detail-type">Start here</p>
+          <h2>Jaeyoung Kang</h2>
+          <p>Select a node to learn how it connects to my research background.</p>
+        </aside>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer"><div class="container"><a class="footer-contact" href="mailto:jaeyoung.kang@kaist.ac.kr">jaeyoung.kang@kaist.ac.kr</a><a class="footer-contact" href="tel:+821024306509">+82 10-2430-6509</a><address class="footer-address"><i class="bx bx-map"></i><span>Room 402, Meta Convergence Building (W13), KAIST,<br>291 Daehak-ro, Yuseong-gu, Daejeon, South Korea</span></address><div class="footer-socials"><a href="https://www.linkedin.com/in/jaeyoungkang0815" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a><a href="https://github.com/j97kang" aria-label="GitHub"><i class="bx bxl-github"></i></a><a class="orcid-link" href="https://orcid.org/0009-0002-9924-7937" aria-label="ORCID"><span class="orcid-mark">iD</span></a></div></div></footer>
-  <a href="#" class="back-to-top"><i class="bx bx-up-arrow-alt"></i></a>
-  <script src="main/assets/vendor/jquery/jquery.min.js"></script><script src="main/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script><script src="main/assets/vendor/jquery.easing/jquery.easing.min.js"></script><script src="main/assets/vendor/waypoints/jquery.waypoints.min.js"></script><script src="main/assets/vendor/aos/aos.js"></script><script src="main/assets/js/main.js?v=20260802-1"></script><script src="main/assets/js/research-map.js?v=20260802-1"></script>
+  <a href="#research-title" aria-label="Back to top" class="back-to-top"><i class="bx bx-up-arrow-alt"></i></a>
+  <script src="main/assets/vendor/jquery/jquery.min.js"></script><script src="main/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script><script src="main/assets/vendor/jquery.easing/jquery.easing.min.js"></script><script src="main/assets/vendor/waypoints/jquery.waypoints.min.js"></script><script src="main/assets/vendor/aos/aos.js"></script><script src="main/assets/js/main.js?v=20260802-1"></script>
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggle-map');
+      const panel = document.getElementById('background-map');
+      let loaded = false;
+      toggle.addEventListener('click', function () {
+        const opening = panel.hidden;
+        panel.hidden = !opening;
+        toggle.setAttribute('aria-expanded', String(opening));
+        if (!opening) return;
+        if (!loaded) {
+          const script = document.createElement('script');
+          script.src = 'main/assets/js/research-map.js?v=20260802-1';
+          script.onerror = function () {
+            loaded = false;
+            panel.hidden = true;
+            toggle.setAttribute('aria-expanded','false');
+            toggle.textContent = 'Try loading the research map again';
+          };
+          document.body.appendChild(script);
+          loaded = true;
+        } else {
+          window.dispatchEvent(new Event('resize'));
+        }
+        toggle.scrollIntoView({block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      });
+    })();
+  </script>
 </body>
 </html>
