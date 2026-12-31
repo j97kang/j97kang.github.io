@@ -17,17 +17,19 @@
   };
 
   var nodes = [
-    { id: 'me', label: 'Jaeyoung Kang', group: 'focus', x: 500, y: 350, r: 15, description: 'Biomedical engineer and graduate researcher integrating AI, multimodal neuroimaging, and multi-omic analysis to study brain resilience.' },
-    { id: 'resilience', label: 'Brain Resilience', group: 'research', x: 500, y: 190, r: 13, description: 'My central research interest: understanding why some individuals preserve cognitive function despite aging and neurodegenerative pathology.' },
-    { id: 'ad', label: 'Alzheimer’s Disease & Aging', group: 'research', x: 370, y: 95, r: 10, description: 'The primary clinical context for investigating resilience, cognitive preservation, and individual differences in neurodegeneration.' },
-    { id: 'ai', label: 'Artificial Intelligence', group: 'method', x: 610, y: 88, r: 11, description: 'Machine-learning and deep-learning approaches for representation learning, prediction, multimodal integration, and biomarker discovery.' },
+    { id: 'me', label: 'Jaeyoung Kang', group: 'focus', x: 500, y: 350, r: 15, description: 'I combine neurogenetics and cognitive neuroscience with AI to study brain resilience in aging and neurodegeneration.' },
+    { id: 'resilience', label: 'Brain Resilience', group: 'research', x: 500, y: 190, r: 13, description: 'Why do some people maintain memory and other cognitive abilities despite age-related changes or neurodegenerative disease?' },
+    { id: 'neurogenetics', label: 'Neurogenetics', group: 'research', x: 370, y: 295, r: 11, description: 'I study how genetic differences may influence communication between brain cells and contribute to resilience.' },
+    { id: 'cognition', label: 'Cognitive Neuroscience', group: 'research', x: 595, y: 295, r: 11, description: 'I study how brain networks support memory and why cognitive abilities change at different rates as people age.' },
+    { id: 'ad', label: 'Alzheimer’s Disease & Aging', group: 'research', x: 370, y: 95, r: 10, description: 'Alzheimer’s disease is a central focus of my work on why people with similar levels of pathology can experience different changes in memory.' },
+    { id: 'ai', label: 'Artificial Intelligence', group: 'method', x: 610, y: 88, r: 11, description: 'I use AI to look for relationships between genetic variation, protein profiles, brain imaging, and cognitive performance.' },
     { id: 'imaging', label: 'Multimodal Neuroimaging', group: 'method', x: 715, y: 190, r: 12, description: 'Integration of complementary imaging modalities to characterize brain structure, function, connectivity, and pathology.' },
     { id: 'multiomics', label: 'Multi-omic Analysis', group: 'method', x: 735, y: 135, r: 11, description: 'Integrative molecular analysis used to identify biological pathways and markers associated with brain resilience.' },
     { id: 'smri', label: 'Structural MRI', group: 'method', x: 800, y: 210, r: 7, description: 'Structural imaging used to quantify anatomy, morphology, and patterns of neurodegeneration.' },
     { id: 'fmri', label: 'Functional MRI', group: 'method', x: 810, y: 275, r: 7, description: 'Functional imaging used to study brain activity and large-scale network organization.' },
     { id: 'dti', label: 'DTI', group: 'method', x: 735, y: 340, r: 7, description: 'Diffusion tensor imaging used to characterize white-matter microstructure and structural connectivity.' },
     { id: 'pet', label: 'PET', group: 'method', x: 650, y: 370, r: 7, description: 'Molecular imaging used to examine neurodegenerative pathology and related biological processes.' },
-    { id: 'kaist', label: 'KAIST · DBDL', group: 'experience', x: 330, y: 245, r: 11, description: 'Current graduate research in Brain and Cognitive Engineering, focused on multimodal markers and mechanisms of resilience.' },
+    { id: 'kaist', label: 'KAIST · DBDL', group: 'experience', x: 330, y: 245, r: 11, description: 'At KAIST’s Decision Brain Dynamics Lab, I study brain resilience through neurogenetics and cognitive neuroscience.' },
     { id: 'sickkids', label: 'SickKids · Ibrahim Lab', group: 'experience', x: 230, y: 365, r: 11, description: 'Machine-learning research across pediatric epilepsy, neuroimaging, neuromodulation, intracranial EEG, and sleep.' },
     { id: 'vns', label: 'VNS Response Prediction', group: 'research', x: 100, y: 285, r: 8, description: 'Deep representation learning from preoperative T1-weighted MRI to predict response to vagus nerve stimulation.' },
     { id: 'paper', label: 'Nature Communications', group: 'output', x: 155, y: 185, r: 9, description: 'Co-authored the 2026 paper “A deep representation learning model to predict response to vagus nerve stimulation.”' },
@@ -51,6 +53,8 @@
   var edges = [
     ['me','resilience'], ['me','kaist'], ['me','sickkids'], ['me','waterloo'], ['me','photo'], ['me','huawei'], ['me','nrel'],
     ['resilience','ad'], ['resilience','ai'], ['resilience','imaging'], ['resilience','multiomics'], ['kaist','resilience'], ['kaist','multiomics'],
+    ['resilience','neurogenetics'], ['neurogenetics','multiomics'], ['neurogenetics','ai'],
+    ['resilience','cognition'], ['cognition','imaging'], ['cognition','ai'],
     ['imaging','smri'], ['imaging','fmri'], ['imaging','dti'], ['imaging','pet'], ['ai','imaging'], ['ai','multiomics'], ['huawei','ai'], ['huawei','cv'], ['huawei','appdev'], ['cv','ai'],
     ['sickkids','vns'], ['vns','paper'], ['sickkids','sound'], ['vns','smri'], ['sound','signals'],
     ['waterloo','signals'], ['waterloo','software'], ['waterloo','stats'], ['software','ai'], ['stats','ai'],
@@ -307,13 +311,19 @@
   }
 
   function nodeAt(x, y) {
-    for (var i = nodes.length - 1; i >= 0; i--) {
-      if (nodes[i].ambient) continue;
-      var point = screenPosition(nodes[i]);
-      var radius = Math.max(nodes[i].r * view.scale, 9) + 7;
-      if (Math.hypot(x - point.x, y - point.y) <= radius) return nodes[i];
-    }
-    return null;
+    // Small touch targets overlap at low zoom. Prefer the closest topic.
+    var closest = null;
+    var bestDistance = Infinity;
+    nodes.forEach(function(node) {
+      if (node.ambient) return;
+      var point = screenPosition(node);
+      var distance = Math.hypot(x - point.x, y - point.y);
+      if (distance <= Math.max(node.r * view.scale, 9) + 7 && distance < bestDistance) {
+        closest = node;
+        bestDistance = distance;
+      }
+    });
+    return closest;
   }
 
   function connectedTo(node) {
@@ -413,15 +423,50 @@
       }
       context.beginPath(); context.arc(point.x, point.y, radius, 0, Math.PI * 2);
       context.fillStyle = colors[node.group]; context.globalAlpha = isActive ? 1 : .48; context.fill();
-      if (!node.ambient && (!node.minor || view.scale > 1.02 || hoveredNode === node || isSelected)) {
-        context.globalAlpha = isActive ? 1 : .58;
-        context.fillStyle = '#e5edf5';
-        context.font = (node.id === 'me' ? '700 14px' : (node.minor ? '600 10px' : '600 12px')) + ' Open Sans, sans-serif';
-        context.textAlign = 'center'; context.textBaseline = 'top';
-        context.fillText(node.label, point.x, point.y + radius + (node.minor ? 5 : 8));
-      }
       context.restore();
     });
+    drawLabels(focusNode, active);
+  }
+
+  function drawLabels(focusNode, active) {
+    var compact = view.scale < .65;
+    var occupied = [];
+    // Keep the central research themes legible. More labels appear as the reader zooms.
+    var priority = ['me', 'resilience', 'neurogenetics', 'cognition', 'ai'];
+    var candidates = priority.map(function(id) { return lookup[id]; });
+    if (!compact) {
+      candidates = candidates.concat(nodes.filter(function(node) {
+        return !node.ambient && priority.indexOf(node.id) < 0 && (!node.minor || view.scale > 1.02);
+      }));
+    }
+    if (focusNode) candidates.unshift(focusNode);
+    context.save();
+    context.textAlign = 'center';
+    context.textBaseline = 'top';
+    context.lineWidth = 3;
+    context.lineJoin = 'round';
+    context.strokeStyle = 'rgba(9,17,29,.85)';
+    context.fillStyle = '#e5edf5';
+    candidates.forEach(function(node) {
+      var point = screenPosition(node);
+      if (point.x < 0 || point.x > canvas.clientWidth || point.y < 0 || point.y > canvas.clientHeight) return;
+      var size = node.id === 'me' ? 14 : (node.minor ? 10 : 12);
+      context.font = (node.id === 'me' ? '700 ' : '600 ') + size + 'px Open Sans, sans-serif';
+      var half = context.measureText(node.label).width / 2 + 4;
+      var x = Math.max(half, Math.min(point.x, canvas.clientWidth - half));
+      var y = point.y + Math.max(node.r * view.scale, 5.5) + (node.minor ? 5 : 8);
+      if (compact && node.id === 'neurogenetics') x = Math.min(x, canvas.clientWidth / 2 - half - 7);
+      if (compact && node.id === 'cognition') x = Math.max(x, canvas.clientWidth / 2 + half + 7);
+      if (compact && node.id === 'ai') y = point.y - size - 12;
+      if (occupied.some(function(box) {
+        return Math.abs(x - box.x) < half + box.half && Math.abs(y - box.y) < Math.max(size, box.size) + 4;
+      })) return;
+      occupied.push({x: x, y: y, half: half, size: size});
+      context.globalAlpha = !focusNode || active[node.id] ? 1 : .58;
+      context.strokeText(node.label, x, y);
+      context.fillText(node.label, x, y);
+    });
+    context.restore();
   }
 
   function positionDetail(anchor) {
